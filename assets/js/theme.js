@@ -11,11 +11,11 @@
     localStorage.setItem("ak-theme", theme);
     document
       .querySelectorAll('meta[name="theme-color"]')
-      .forEach((m) => m.setAttribute("content", theme === "dark" ? "#08090a" : "#f6f5ee"));
+        .forEach((m) => m.setAttribute("content", theme === "dark" ? "#14100d" : "#f4efe4"));
   }
 
   function currentTheme() {
-    return document.documentElement.getAttribute("data-theme") || "dark";
+    return document.documentElement.getAttribute("data-theme") || "light";
   }
 
   function init() {

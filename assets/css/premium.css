@@ -1,0 +1,492 @@
+/* ==========================================================================
+   PREMIUM INTERACTION KIT — companion to interactions.js
+   Rules applied from: taste-skill (125k★) house rules + Ferousco anti-slop
+   reference 07/11: motion communicates, micro-interactions are quiet,
+   reduced-motion is a floor, no uniform fade cascades.
+   ========================================================================== */
+
+/* ---------- accessibility floor (Ferousco 07 exact pattern) --------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- selection / focus craft --------------------------------------- */
+::selection {
+  background: var(--accent, #d7fb3a);
+  color: var(--accent-contrast, #08090a);
+}
+:focus-visible {
+  outline: 2px solid var(--accent, #d7fb3a);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- 1. word-mask headline reveal ---------------------------------- */
+.w-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.w-in {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.is-in .w-in,
+h2.is-in .w-in {
+  transform: translateY(0);
+}
+
+/* ---------- 2. eyebrow decode --------------------------------------------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-wider, 0.16em);
+}
+
+/* ---------- 3. cursor spotlight ------------------------------------------- */
+[data-spot] {
+  position: relative;
+}
+[data-spot]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-glow, rgba(215, 251, 58, 0.16)),
+    transparent 65%
+  );
+}
+[data-spot]:hover::after {
+  opacity: 1;
+}
+
+/* ---------- 4. skill bars -------------------------------------------------- */
+.skill-bar > div {
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- 5. timeline markers ------------------------------------------- */
+.timeline.is-in .timeline-marker {
+  animation: marker-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.timeline.is-in .timeline-item:nth-child(2) .timeline-marker {
+  animation-delay: 0.12s;
+}
+.timeline.is-in .timeline-item:nth-child(3) .timeline-marker {
+  animation-delay: 0.24s;
+}
+.timeline.is-in .timeline-item:nth-child(4) .timeline-marker {
+  animation-delay: 0.36s;
+}
+@keyframes marker-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- 6. FAQ accordion ---------------------------------------------- */
+details.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+details.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--accent, #d7fb3a);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  flex: none;
+}
+details.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+details.faq-item .faq-body {
+  overflow: hidden;
+}
+
+/* ---------- 7. filter stagger pop ----------------------------------------- */
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.project-card.pop {
+  animation: card-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------- 8. page crossfade --------------------------------------------- */
+main {
+  transition: opacity 0.17s ease, transform 0.17s ease;
+}
+body.page-enter main {
+  animation: page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+body.page-leave main {
+  opacity: 0;
+  transform: translateY(8px);
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 9. testimonial rotator ---------------------------------------- */
+.rotator {
+  position: relative;
+}
+.rot-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.rot-slide.on {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+}
+.rot-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--space-md);
+}
+.rot-dot {
+  width: 26px;
+  height: 4px;
+  border-radius: 2px;
+  border: none;
+  padding: 0;
+  background: var(--border, rgba(255, 255, 255, 0.16));
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.rot-dot:hover {
+  transform: scaleY(1.6);
+}
+.rot-dot.on {
+  background: var(--accent, #d7fb3a);
+}
+
+/* ---------- blog covers: ghost numeral instead of FA icon (anti-slop) ----- */
+main {
+  counter-reset: bc;
+}
+.blog-card {
+  counter-increment: bc;
+}
+.blog-card-cover {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.blog-card:hover .blog-card-cover {
+  transform: scale(1.03);
+}
+.blog-card-cover i {
+  display: none;
+}
+.blog-card-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.support-art {
+  display: block;
+  width: min(340px, 72%);
+  margin: var(--space-lg) auto 0;
+  filter: drop-shadow(0 22px 40px rgba(28, 23, 19, 0.25));
+}
+
+/* ---------- character popups — spring-pop on hover / focus ----------------
+   Same behaviour as the luccianos reference: the character hides inside its
+   anchor, then springs up when you hover or keyboard-focus the section.
+   Different pose per section; every page carries at least one.            */
+.pop-anchor {
+  position: relative;
+}
+.pop-char {
+  position: absolute;
+  right: clamp(10px, 4vw, 56px);
+  bottom: 4px;
+  width: clamp(140px, 16vw, 225px);
+  margin: 0;
+  line-height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(20px, 26px) rotate(9deg) scale(0.7);
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 16px 26px rgba(28, 23, 19, 0.25));
+  transition: transform 0.55s var(--ease-spring), opacity 0.3s ease;
+  z-index: 2;
+}
+.pop-anchor:hover .pop-char,
+.pop-anchor:focus .pop-char,
+.pop-anchor:focus-within .pop-char {
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+}
+/* anchors that pop from the left side */
+.pop-char--left {
+  right: auto;
+  left: clamp(10px, 4vw, 56px);
+  transform: translate(-20px, 26px) rotate(-9deg) scale(0.7);
+}
+/* tall poses (jumping / arms up) get a touch more room */
+.pop-char--tall {
+  width: clamp(160px, 18vw, 250px);
+}
+/* touch devices: no hover — keep the character visible, quietly */
+@media (hover: none) {
+  .pop-char {
+    opacity: 0.95;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+@media (max-width: 640px) {
+  .pop-char {
+    width: 110px;
+    right: 10px;
+  }
+  .pop-char--tall {
+    width: 122px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop-char {
+    transition-duration: 0.01ms;
+    transform: none;
+  }
+  .pop-char--left {
+    transform: none;
+  }
+}
+
+/* ---------- unified premium card surface ---------------------------------- */
+.project-card,
+.blog-card,
+.skill-category {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+.project-card:hover,
+.blog-card:hover,
+.skill-category:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+.blog-card-cover::after {
+  content: counter(bc, decimal-leading-zero);
+  position: absolute;
+  right: 10%;
+  bottom: 4%;
+  font-family: "Caveat", cursive;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ---------- buttons: step on hover, press on click (taste-skill) ---------- */
+.btn {
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.08s;
+}
+
+/* ---------- underline draw on nav + footer links -------------------------- */
+.nav-links a,
+.footer-col a,
+.site-footer .footer-email {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.25s ease;
+}
+.nav-links a:hover,
+.footer-col a:hover,
+.site-footer .footer-email:hover {
+  background-size: 100% 1px;
+}
+
+/* ---------- linked cards lift 2px (taste-skill house rule) ---------------- */
+.project-card,
+.blog-card,
+.ctype {
+  will-change: transform;
+}
+/* ---------- per-project theme colour bar (admin-set --pc) ------------------ */
+.project-card {
+  position: relative;
+}
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--pc, transparent);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- luccianos hover pop-out — reference-matched -------------------
+   .pop-out img hides inside its box, then springs out on hover/focus at
+   reference size (~40-52% of the box). Two anchor variants:
+     • svc-row  → bottom-right, arrow fades as the character takes its place
+     • tier-card → mid-right slide (the "minion" move from the reference)   */
+.svc-row .pop-out,
+.tier-card .pop-out {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  filter: drop-shadow(0 16px 26px rgba(28, 23, 19, 0.28));
+  transition: transform 0.6s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    opacity 0.3s ease;
+}
+
+/* service rows — bottom-right spring, slight underhang like the panda */
+.svc-row .pop-out {
+  right: clamp(10px, 3vw, 34px);
+  bottom: -16px;
+  width: clamp(118px, 14vw, 185px);
+  transform: translate(28%, 18%) rotate(13deg) scale(0.6);
+  transform-origin: 78% 96%;
+}
+.svc-row:hover .pop-out,
+.svc-row:focus .pop-out,
+.svc-row:focus-within .pop-out {
+  opacity: 1;
+  transform: translate(0, 0) rotate(-4deg) scale(1);
+}
+.svc-row .svc-arrow {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.svc-row:hover .svc-arrow,
+.svc-row:focus .svc-arrow,
+.svc-row:focus-within .svc-arrow {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+/* tier cards — mid-right slide-out (reference's minion behaviour) */
+.tier-card .pop-out {
+  top: 42%;
+  right: -8px;
+  width: clamp(108px, 40%, 185px);
+  transform: translateY(-50%) translateX(46%) rotate(15deg) scale(0.62);
+  transform-origin: 25% 60%;
+}
+.tier-card:hover .pop-out,
+.tier-card:focus-within .pop-out {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0) rotate(-3deg) scale(1);
+}
+
+/* touch devices: no hover — characters stay quietly visible */
+@media (hover: none) {
+  .svc-row .pop-out {
+    opacity: 0.92;
+    transform: translate(0, 0) rotate(-4deg) scale(1);
+  }
+  .tier-card .pop-out {
+    opacity: 0.92;
+    transform: translateY(-50%) translateX(0) rotate(-3deg) scale(1);
+  }
+}
+@media (max-width: 640px) {
+  .svc-row .pop-out { width: 96px; bottom: -10px; }
+  .tier-card .pop-out { width: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-row .pop-out,
+  .tier-card .pop-out {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ---------- universal pop-out characters (pf-pop.js) --------------------
+   Every rectangular card/panel/tile gets a chibi that springs out on
+   hover/focus. .pf-pop-in = clipped hosts keep the character inside. */
+.pf-pop {
+  position: absolute;
+  right: 5%;
+  bottom: -9%;
+  width: clamp(88px, 33%, 168px);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(26%, 22%) rotate(11deg) scale(0.6);
+  transform-origin: 80% 95%;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+  filter: drop-shadow(0 12px 18px rgba(28, 23, 19, 0.28));
+}
+.pf-pop-in { bottom: 3%; right: 3%; width: clamp(76px, 29%, 132px); }
+.pf-pop-host:hover > .pf-pop,
+.pf-pop-host:focus > .pf-pop,
+.pf-pop-host:focus-within > .pf-pop {
+  opacity: 1;
+  transform: translate(0, 0) rotate(-4deg) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-pop { transition-duration: 0.01ms; }
+}

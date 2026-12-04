@@ -75,6 +75,33 @@
         subject
       )}&body=${body}`;
 
+      // Keep a copy in the portfolio admin inbox (pf_messages).
+      // RPC first (guaranteed path), direct insert as fallback. Silent no-op
+      // if the schema isn't applied yet — mailto still works regardless.
+      (function () {
+        var hdr = {
+          apikey: "sb_publishable_oAFK5HxM0bfrlSngxBpmAw_l9QnVLr1",
+          Authorization: "Bearer sb_publishable_oAFK5HxM0bfrlSngxBpmAw_l9QnVLr1",
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        };
+        var base = "https://vhrldxnjuqqtoasieidv.supabase.co/rest/v1";
+        fetch(base + "/rpc/pf_submit_message", {
+          method: "POST",
+          headers: hdr,
+          body: JSON.stringify({ p_name: name, p_email: email, p_subject: subject, p_message: message })
+        })
+          .then(function (r) {
+            if (r.ok) return;
+            return fetch(base + "/pf_messages", {
+              method: "POST",
+              headers: hdr,
+              body: JSON.stringify({ name: name, email: email, subject: subject, message: message })
+            });
+          })
+          .catch(function () {});
+      })();
+
       window.location.href = mailto;
       if (status) {
         status.textContent = "Opening your email client…";

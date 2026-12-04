@@ -5,10 +5,11 @@
     (function () {
       try {
         var t = localStorage.getItem("ak-theme");
-        if (t) document.documentElement.setAttribute("data-theme", t);
-        else if (window.matchMedia("(prefers-color-scheme: light)").matches)
-          document.documentElement.setAttribute("data-theme", "light");
-      } catch (e) {}
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     })();
   </script>
   <meta charset="UTF-8" />
@@ -29,10 +30,10 @@
   <meta name="theme-color" content="#08090a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=6" />
   <style>
     /* Critical inline safety-net: keeps header/nav from ever rendering
        broken if external stylesheets fail to load for any reason. */
@@ -47,6 +48,9 @@
   <link rel="stylesheet" href="assets/css/animations.css" />
   <link rel="stylesheet" href="assets/css/inner-pages.css" />
   <link rel="stylesheet" href="assets/css/contact.css" />
+  <link rel="stylesheet" href="assets/css/character.css?v=8" />
+  <link rel="stylesheet" href="assets/css/premium.css?v=12" />
+  <link rel="stylesheet" href="assets/css/feedback.css?v=2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -95,13 +99,46 @@
 
   <main id="main">
     <section class="page-hero">
+      <div class="ghost-band" aria-hidden="true"><span>Say Hello</span></div>
       <div class="container">
         <span class="eyebrow" data-reveal>Get In Touch</span>
-        <h1 data-reveal data-delay="100">Have a project in mind? <span class="gradient-text">Let's talk.</span></h1>
+        <h1 data-reveal data-delay="100">Have a project in mind? <span class="ink-mark">Let's talk.</span></h1>
         <p class="lead" data-reveal data-delay="200" style="max-width:640px;">
           Whether it's a quick question or a full project brief, I read
           every message myself and usually reply within a day.
         </p>
+      </div>
+    </section>
+
+    <section class="section contact-types" id="ways">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Choose your path</span>
+          <h2>Three ways to <span class="ink-mark">work with me.</span></h2>
+        </div>
+        <div class="contact-types-grid">
+          <a class="ctype" href="#contact-form" data-reveal>
+            <span class="ctype-num">01</span>
+            <h3>Hire me for a build</h3>
+            <p>Websites and business tools, scoped and shipped — from landing page to full platform.</p>
+            <span class="ctype-cta">Start a project →</span>
+            <img src="assets/images/chibi-set/chibi-point.webp" alt="Chibi Abhishek pointing toward the hiring path" loading="lazy" />
+          </a>
+          <a class="ctype" href="#contact-form" data-reveal data-delay="100">
+            <span class="ctype-num">02</span>
+            <h3>Collaborate on something</h3>
+            <p>Open-source, client referrals, or pairing on a hard problem — partnerships welcome.</p>
+            <span class="ctype-cta">Let's team up →</span>
+            <img src="assets/images/chibi-set/chibi-wave.webp" alt="Chibi Abhishek waving hello" loading="lazy" />
+          </a>
+          <a class="ctype" href="#contact-form" data-reveal data-delay="200">
+            <span class="ctype-num">03</span>
+            <h3>Just say hello</h3>
+            <p>Questions, feedback, or a coffee chat — no agenda needed, I reply to everything.</p>
+            <span class="ctype-cta">Say hi →</span>
+            <img src="assets/images/chibi-set/chibi-coffee.webp" alt="Chibi Abhishek holding a steaming coffee mug" loading="lazy" />
+          </a>
+        </div>
       </div>
     </section>
 
@@ -111,18 +148,18 @@
           <h3>Contact Information</h3>
           <div class="contact-info-item">
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <div><span>Email</span><a href="mailto:abhishekyadav954698@gmail.com">abhishekyadav954698@gmail.com</a></div>
+            <div><span>Email</span><a href="mailto:abhishekyadav954698@gmail.com" data-pf-email>abhishekyadav954698@gmail.com</a></div>
           </div>
           <div class="contact-info-item">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            <div><span>WhatsApp</span><a href="https://wa.me/919546983729" target="_blank" rel="noopener">+91 95469 83729</a></div>
+            <div><span>WhatsApp</span><a href="https://wa.me/919546983729" target="_blank" rel="noopener" data-pf-phone>+91 95469 83729</a></div>
           </div>
           <div class="contact-info-item">
             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            <div><span>Location</span><span>Bihar, India</span></div>
+            <div><span>Location</span><span data-pf-location>Bihar, India</span></div>
           </div>
 
-          <div class="contact-socials">
+          <div class="contact-socials" data-pf-social-icons>
             <a href="https://github.com/erabhishek12" target="_blank" rel="noopener" class="btn-icon-circle" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
             <a href="https://www.instagram.com/naturelensbyabhi" target="_blank" rel="noopener" class="btn-icon-circle" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
             <a href="https://buymeacoffee.com/im_er_abhishek" target="_blank" rel="noopener" class="btn-icon-circle" aria-label="Buy Me a Coffee"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></a>
@@ -134,7 +171,7 @@
           </div>
         </div>
 
-        <form class="contact-form-card" data-contact-form data-reveal="right" data-delay="100">
+        <form class="contact-form-card" id="contact-form" data-contact-form data-reveal="right" data-delay="100">
           <h3>Send a Message</h3>
           <div class="field">
             <label for="name">Name</label>
@@ -183,6 +220,44 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ FEEDBACK (community reviews) ============ -->
+    <section class="section feedback-section" id="feedback">
+      <div class="container">
+        <div class="section-header center" data-reveal>
+          <span class="eyebrow">Your Voice</span>
+          <h2>Leave a <span class="ink-mark">review.</span></h2>
+          <p>Worked with me, or found something useful here? Write a few lines — after a quick look it shows up right here.</p>
+        </div>
+        <div class="feedback-grid">
+          <form class="feedback-card pop-anchor" data-feedback-form data-reveal>
+            <span class="pop-char" aria-hidden="true"><img src="assets/images/chibi-set/chibi-lightbulb.webp" alt="" loading="lazy"></span>
+            <h3>Say something nice</h3>
+            <div class="fb-stars" data-fb-stars role="group" aria-label="Your rating">
+              <button type="button" data-v="1" aria-label="Rate 1 star">★</button>
+              <button type="button" data-v="2" aria-label="Rate 2 stars">★</button>
+              <button type="button" data-v="3" aria-label="Rate 3 stars">★</button>
+              <button type="button" data-v="4" aria-label="Rate 4 stars">★</button>
+              <button type="button" class="on" data-v="5" aria-label="Rate 5 stars">★</button>
+            </div>
+            <div class="field">
+              <label for="fb-name">Name</label>
+              <input type="text" id="fb-name" name="name" placeholder="Your name" required maxlength="120" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="fb-msg">Feedback</label>
+              <textarea id="fb-msg" name="message" placeholder="What was your experience?" required maxlength="2000"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block"><span>Send feedback</span><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p class="fb-status" data-fb-status role="status"></p>
+          </form>
+          <div class="feedback-card feedback-list" data-reveal data-delay="100">
+            <h3>What people say</h3>
+            <div data-fb-reviews><p class="fb-empty">Loading reviews…</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -190,8 +265,8 @@
       <div class="footer-top">
         <div class="footer-brand">
           <h3>Let's build something together.</h3>
-          <p>Open to freelance projects, internships, and interesting collaborations.</p>
-          <a href="mailto:abhishekyadav954698@gmail.com" class="footer-email">abhishekyadav954698@gmail.com</a>
+          <p data-pf-tagline>Open to freelance projects, internships, and interesting collaborations.</p>
+          <a href="mailto:abhishekyadav954698@gmail.com" class="footer-email" data-pf-email>abhishekyadav954698@gmail.com</a>
         </div>
         <div class="footer-col">
           <h4>Site</h4>
@@ -203,12 +278,12 @@
         </div>
         <div class="footer-col">
           <h4>Connect</h4>
-          <ul><li><a href="https://github.com/erabhishek12" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.instagram.com/naturelensbyabhi" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/919546983729" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+          <ul data-pf-socials><li><a href="https://github.com/erabhishek12" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.instagram.com/naturelensbyabhi" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/919546983729" target="_blank" rel="noopener">WhatsApp</a></li></ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year></span> Abhishek Kumar. All rights reserved.</span>
-        <div class="footer-socials">
+        <span>© <span data-year></span> <span data-pf-name>Abhishek Kumar</span>. All rights reserved.</span>
+        <div class="footer-socials" data-pf-social-icons>
           <a href="https://github.com/erabhishek12" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
           <a href="https://www.instagram.com/naturelensbyabhi" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
           <a href="https://wa.me/919546983729" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
@@ -226,6 +301,10 @@
   <script src="assets/js/nav.js"></script>
   <script src="assets/js/reveal.js"></script>
   <script src="assets/js/magnetic.js"></script>
-  <script src="assets/js/misc.js"></script>
+  <script src="assets/js/misc.js?v=3"></script>
+  <script src="assets/js/pf-site.js?v=1"></script>
+  <script src="assets/js/interactions.js"></script>
+  <script src="assets/js/feedback.js?v=2"></script>
+  <script src="assets/js/pf-pop.js?v=2"></script>
 </body>
 </html>

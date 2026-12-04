@@ -1,14 +1,16 @@
 /* ==========================================================================
-   DESIGN TOKENS — Abhishek Kumar Portfolio (Premium Rebuild)
-   A restrained, editorial, monochrome-first system with a single confident
-   accent. Dark is the default "studio" mode; light is fully supported.
+   DESIGN TOKENS — Abhishek Kumar Portfolio
+   Identity: warm paper, ink, terracotta-maroon and gold — drawn from the
+   watercolor couple/character art that lives across this portfolio.
+   Light ("paper") is the default; warm ink-dark is the studio mode.
    ========================================================================== */
 
 :root {
   /* ---------- Typography ---------- */
-  --font-display: "Bricolage Grotesque", "Space Grotesk", "Helvetica Neue", sans-serif;
+  --font-display: "Fraunces", "Bricolage Grotesque", "Georgia", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
 
   /* Fluid type scale (clamp: min, preferred-vw, max) */
   --fs-display-1: clamp(2.75rem, 2rem + 4.2vw, 7rem);
@@ -57,9 +59,10 @@
   --radius-xl: 32px;
   --radius-pill: 999px;
 
-  /* ---------- Motion (see spring-physics guide) ---------- */
+  /* ---------- Motion ---------- */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 0.2s;
   --dur-base: 0.4s;
@@ -74,76 +77,74 @@
   --z-overlay: 600;
 
   /* ---------- Elevation ---------- */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.16);
-  --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 2px rgba(28, 23, 19, 0.1);
+  --shadow-md: 0 10px 30px -12px rgba(28, 23, 19, 0.22);
+  --shadow-lg: 0 24px 60px -20px rgba(28, 23, 19, 0.3);
   --shadow-glow: 0 0 0 1px var(--border), 0 20px 60px -20px var(--accent-glow);
 }
 
 /* ==========================================================================
-   DARK THEME (default)
-   A bold ink + acid-lime + signal-red system — deliberately not the
-   generic "AI violet gradient" look. High contrast, editorial, loud where
-   it counts (accents, hover states) and restrained everywhere else.
+   PAPER (default, light)
    ========================================================================== */
 :root,
+[data-theme="light"] {
+  --bg: #f4efe4;
+  --bg-raised: #fbf7ee;
+  --bg-raised-2: #e9e1d0;
+  --bg-inverse: #171310;
+
+  --border: rgba(28, 23, 19, 0.14);
+  --border-strong: rgba(28, 23, 19, 0.26);
+
+  --text-primary: #1c1713;
+  --text-secondary: rgba(28, 23, 19, 0.7);
+  --text-tertiary: rgba(28, 23, 19, 0.46);
+  --text-inverse: #f4efe4;
+
+  --accent: #9d3b26;
+  --accent-2: #b08a1e;
+  --accent-contrast: #f7f2e7;
+  --accent-glow: rgba(157, 59, 38, 0.16);
+
+  --success: #2f7d4f;
+  --danger: #b3261e;
+
+  --steam: rgba(151, 111, 84, 0.62);
+  --overlay-scrim: rgba(244, 239, 228, 0.82);
+  --noise-opacity: 0.035;
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   INK (dark studio mode)
+   ========================================================================== */
 [data-theme="dark"] {
-  --bg: #08090a;
-  --bg-raised: #101113;
-  --bg-raised-2: #191a1d;
-  --bg-inverse: #eef0e2;
+  --bg: #14100d;
+  --bg-raised: #1c1713;
+  --bg-raised-2: #262019;
+  --bg-inverse: #f4efe4;
 
-  --border: rgba(238, 240, 226, 0.1);
-  --border-strong: rgba(238, 240, 226, 0.22);
+  --border: rgba(244, 239, 228, 0.12);
+  --border-strong: rgba(244, 239, 228, 0.24);
 
-  --text-primary: #eef0e2;
-  --text-secondary: rgba(238, 240, 226, 0.66);
-  --text-tertiary: rgba(238, 240, 226, 0.4);
-  --text-inverse: #08090a;
+  --text-primary: #f2ecdf;
+  --text-secondary: rgba(242, 236, 223, 0.68);
+  --text-tertiary: rgba(242, 236, 223, 0.42);
+  --text-inverse: #14100d;
 
-  --accent: #d7fb3a;
-  --accent-2: #ff4d3d;
-  --accent-contrast: #08090a;
-  --accent-glow: rgba(215, 251, 58, 0.28);
+  --accent: #e2795a;
+  --accent-2: #e3c04b;
+  --accent-contrast: #14100d;
+  --accent-glow: rgba(226, 121, 90, 0.22);
 
   --success: #4ade80;
   --danger: #ff4d3d;
 
-  --overlay-scrim: rgba(4, 4, 5, 0.75);
-  --noise-opacity: 0.06;
+  --steam: rgba(255, 255, 255, 0.9);
+  --overlay-scrim: rgba(10, 8, 6, 0.78);
+  --noise-opacity: 0.05;
   color-scheme: dark;
 }
-
-/* ==========================================================================
-   LIGHT THEME
-   ========================================================================== */
-[data-theme="light"] {
-  --bg: #f6f5ee;
-  --bg-raised: #ffffff;
-  --bg-raised-2: #ebe9dc;
-  --bg-inverse: #08090a;
-
-  --border: rgba(8, 9, 10, 0.1);
-  --border-strong: rgba(8, 9, 10, 0.18);
-
-  --text-primary: #0c0d0d;
-  --text-secondary: rgba(12, 13, 13, 0.66);
-  --text-tertiary: rgba(12, 13, 13, 0.42);
-  --text-inverse: #eef0e2;
-
-  --accent: #6b8f00;
-  --accent-2: #d6331f;
-  --accent-contrast: #f6f5ee;
-  --accent-glow: rgba(107, 143, 0, 0.18);
-
-  --success: #16a34a;
-  --danger: #d6331f;
-
-  --overlay-scrim: rgba(246, 245, 238, 0.8);
-  --noise-opacity: 0.03;
-  color-scheme: light;
-}
-
 
 @media (prefers-reduced-motion: reduce) {
   :root {

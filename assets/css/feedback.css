@@ -1,0 +1,165 @@
+/* ==========================================================================
+   feedback.css — community review section (all public pages)
+   ========================================================================== */
+
+.feedback-section .section-header p {
+  color: var(--text-secondary, #777);
+  max-width: 54ch;
+  margin: var(--space-xs, 8px) auto 0;
+}
+
+.feedback-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md, 20px);
+  align-items: start;
+  margin-top: var(--space-lg, 32px);
+}
+
+.feedback-card {
+  position: relative;
+  background: var(--bg-raised, #fff);
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: var(--radius-lg, 20px);
+  padding: var(--space-lg, 28px);
+  box-shadow: var(--shadow-sm, 0 2px 10px rgba(28, 23, 19, 0.05));
+}
+.feedback-card h3 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: var(--fs-h3, 1.3rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-sm, 14px);
+}
+
+/* form fields (self-contained — does not depend on contact.css) */
+.feedback-card .field { margin-bottom: var(--space-sm, 14px); }
+.feedback-card .field label {
+  display: block;
+  font-size: var(--fs-small, 0.85rem);
+  font-weight: 600;
+  color: var(--text-secondary, #777);
+  margin-bottom: 5px;
+}
+.feedback-card .field input,
+.feedback-card .field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  border-radius: 12px;
+  background: var(--bg, #fff);
+  color: var(--text-primary, #1c1713);
+  font: inherit;
+  font-size: var(--fs-body, 1rem);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.feedback-card .field textarea { min-height: 110px; resize: vertical; }
+.feedback-card .field input:focus,
+.feedback-card .field textarea:focus {
+  outline: none;
+  border-color: var(--accent, #9d3b26);
+  box-shadow: 0 0 0 3px rgba(157, 59, 38, 0.15);
+}
+
+/* star rating picker */
+.fb-stars {
+  display: flex;
+  gap: 6px;
+  margin-bottom: var(--space-sm, 14px);
+}
+.fb-stars button {
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--border-strong, rgba(0, 0, 0, 0.18));
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.18s ease;
+}
+.fb-stars button.on { color: var(--accent-2, #b08a1e); }
+.fb-stars button:hover { transform: scale(1.2) rotate(-6deg); }
+.fb-stars button:focus-visible {
+  outline: 2px solid var(--accent, #9d3b26);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.fb-status {
+  min-height: 1.3em;
+  margin: var(--space-xs, 8px) 0 0;
+  font-size: var(--fs-small, 0.85rem);
+}
+.fb-status.ok { color: #3d6b3f; }
+.fb-status.err { color: var(--accent, #9d3b26); }
+
+/* approved-review list */
+.fb-empty {
+  color: var(--text-secondary, #777);
+  font-size: var(--fs-body, 1rem);
+  padding: 6px 0;
+  margin: 0;
+}
+.fb-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+}
+.fb-item:last-child { border-bottom: none; padding-bottom: 0; }
+.fb-item:first-child { padding-top: 0; }
+.fb-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fb-item-head strong { font-size: var(--fs-body, 1rem); }
+.fb-item-stars {
+  color: var(--accent-2, #b08a1e);
+  font-size: 13px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.fb-item p {
+  margin: 6px 0 4px;
+  color: var(--text-secondary, #666);
+  font-size: var(--fs-body, 0.98rem);
+  overflow-wrap: anywhere;
+}
+.fb-item time {
+  font-size: var(--fs-small, 0.8rem);
+  color: var(--text-tertiary, #999);
+}
+
+/* characters hug the TOP-RIGHT corner of their box, luccianos-style:
+   big (up to 240px like their 250–300px popups), overhanging the corner,
+   rotating into place. The box is the interactive card — never a bare
+   section. */
+.feedback-card .pop-char {
+  top: -44px;
+  bottom: auto;
+  right: -10px;
+  width: clamp(160px, 19vw, 240px);
+  transform: translate(16px, 22px) rotate(14deg) scale(0.75);
+}
+.feedback-card:hover .pop-char,
+.feedback-card:focus .pop-char,
+.feedback-card:focus-within .pop-char {
+  transform: translate(0, 0) rotate(-5deg) scale(1);
+  transition-delay: 0.05s;
+}
+
+@media (max-width: 860px) {
+  .feedback-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .feedback-card { padding: var(--space-md, 20px); }
+  .feedback-card .pop-char {
+    width: 112px;
+    top: -24px;
+    right: -6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb-stars button { transition: none; }
+  .fb-stars button:hover { transform: none; }
+}

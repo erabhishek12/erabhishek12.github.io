@@ -5,10 +5,11 @@
     (function () {
       try {
         var t = localStorage.getItem("ak-theme");
-        if (t) document.documentElement.setAttribute("data-theme", t);
-        else if (window.matchMedia("(prefers-color-scheme: light)").matches)
-          document.documentElement.setAttribute("data-theme", "light");
-      } catch (e) {}
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     })();
   </script>
   <meta charset="UTF-8" />
@@ -35,10 +36,10 @@
   <meta name="theme-color" content="#08090a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=6" />
   <style>
     /* Critical inline safety-net: keeps header/nav from ever rendering
        broken if external stylesheets fail to load for any reason. */
@@ -52,6 +53,14 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/animations.css" />
   <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/character.css?v=8" />
+  <link rel="stylesheet" href="assets/css/premium.css?v=12" />
+  <link rel="stylesheet" href="assets/css/feedback.css?v=2" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","name":"Abhishek Kumar","alternateName":["ER ABHI","ER ABHISHEK"],"jobTitle":"Front-end Developer & Designer","url":"https://erabhi.in/","knowsAbout":["Web Development","UI Design","JavaScript","Supabase"],"sameAs":["https://github.com/erabhishek12"]},
+{"@type":"WebSite","name":"ER ABHI — Abhishek Kumar","url":"https://erabhi.in/"}]}
+</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -101,35 +110,22 @@
 
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-copy-col">
-          <span class="hero-side-label">Web Developer</span>
-
-          <div class="hero-stats-row fade-up-in" style="animation-delay:.1s">
-            <div class="hero-stat">
-              <span class="hero-stat-value">+16</span>
-              <span class="hero-stat-label">Projects completed</span>
-            </div>
-            <div class="hero-stat">
-              <span class="hero-stat-value">+6</span>
-              <span class="hero-stat-label">Client engagements</span>
-            </div>
+    <section class="hero hero-centered" data-hero>
+      <div class="hero-ghost" aria-hidden="true"><span>Abhishek</span></div>
+      <div class="hero-inner hero-centered-inner">
+        <h1 class="hero-hello" aria-label="Hello, I'm Abhishek.">
+          <span class="line"><span class="line-in">Hello,</span></span>
+          <span class="line"><span class="line-in">I'm <em class="ink-mark">Abhishek</em>.</span></span>
+        </h1>
+        <div class="hero-character fade-up-in" style="animation-delay:.2s">
+          <div class="character" data-character>
+            <img
+              src="assets/images/character/chibi-cutout.webp"
+              alt="Chibi illustration of Abhishek Kumar with a coffee mug, his eyes following your cursor"
+              loading="eager"
+            />
+            <div class="steam" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           </div>
-
-          <h1 class="hero-hello fade-up-in" style="animation-delay:.2s">Hello</h1>
-
-          <p class="hero-intro fade-up-in" style="animation-delay:.35s">— It's <strong>Abhishek</strong>, a web developer &amp; builder</p>
-
-          <div class="hero-meta-row fade-up-in" style="animation-delay:.5s">
-            <span class="hero-year">2025</span>
-            <a href="#work" class="hero-scroll-down">Scroll down <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="hero-photo-frame fade-up-in" style="animation-delay:.15s" data-hero-photo>
-          <img src="assets/images/profile/hero-color.jpg" alt="Portrait of Abhishek Kumar" loading="eager" />
-          
         </div>
       </div>
     </section>
@@ -154,7 +150,7 @@
       <div class="container about-preview-grid">
         <div data-reveal="left">
           <span class="eyebrow">Introduction</span>
-          <h2>Not just code — <span class="gradient-text">outcomes.</span></h2>
+          <h2>Not just code — <span class="ink-mark">outcomes.</span></h2>
         </div>
         <div data-reveal="right" data-delay="100">
           <p class="lead">
@@ -181,7 +177,7 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <span class="eyebrow">Selected Work</span>
-          <h2>Projects built with <span class="gradient-text">intent.</span></h2>
+          <h2>Projects built with <span class="ink-mark">intent.</span></h2>
           <p>A mix of client engagements, self-initiated products, and small tools built to solve real, specific problems.</p>
         </div>
         <div class="grid projects-grid" data-featured-projects data-base-path="" data-count="4"></div>
@@ -198,28 +194,36 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <span class="eyebrow">What I Do</span>
-          <h2>Services built around <span class="gradient-text">real needs.</span></h2>
+          <h2>Services built around <span class="ink-mark">real needs.</span></h2>
         </div>
-        <div class="grid services-grid">
-          <div class="service-tile hover-lift" data-reveal data-delay="0">
-            <i class="fa-solid fa-code" aria-hidden="true"></i>
-            <h3>Web Development</h3>
-            <p>Fast, responsive, production-ready websites — from landing pages to full client platforms.</p>
+        <div class="svc-index" data-reveal>
+          <div class="svc-row" tabindex="0">
+            <img class="pop-out" src="assets/images/chibi-set/chibi-code.webp" alt="" aria-hidden="true" loading="lazy">
+            <span class="svc-num">01</span>
+            <h3 class="svc-title">Web Development</h3>
+            <p class="svc-desc">Fast, responsive, production-ready websites — from landing pages to full client platforms.</p>
+            <i class="fa-solid fa-arrow-right svc-arrow" aria-hidden="true"></i>
           </div>
-          <div class="service-tile hover-lift" data-reveal data-delay="100">
-            <i class="fa-solid fa-store" aria-hidden="true"></i>
-            <h3>Business Tools</h3>
-            <p>Practical digital tools for shopkeepers and small businesses — billing, ledgers, and more.</p>
+          <div class="svc-row" tabindex="0">
+            <img class="pop-out" src="assets/images/chibi-set/chibi-thumb.webp" alt="" aria-hidden="true" loading="lazy">
+            <span class="svc-num">02</span>
+            <h3 class="svc-title">Business Tools</h3>
+            <p class="svc-desc">Practical digital tools for shopkeepers and small businesses — billing, ledgers, and more.</p>
+            <i class="fa-solid fa-arrow-right svc-arrow" aria-hidden="true"></i>
           </div>
-          <div class="service-tile hover-lift" data-reveal data-delay="200">
-            <i class="fa-solid fa-robot" aria-hidden="true"></i>
-            <h3>AI-Assisted Products</h3>
-            <p>Lightweight AI integrations — study assistants, chat interfaces, and generative features.</p>
+          <div class="svc-row" tabindex="0">
+            <img class="pop-out" src="assets/images/chibi-set/chibi-lightbulb.webp" alt="" aria-hidden="true" loading="lazy">
+            <span class="svc-num">03</span>
+            <h3 class="svc-title">AI-Assisted Products</h3>
+            <p class="svc-desc">Lightweight AI integrations — study assistants, chat interfaces, and generative features.</p>
+            <i class="fa-solid fa-arrow-right svc-arrow" aria-hidden="true"></i>
           </div>
-          <div class="service-tile hover-lift" data-reveal data-delay="300">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            <h3>Security-Minded Builds</h3>
-            <p>Applying cybersecurity fundamentals to keep client data and user information genuinely safe.</p>
+          <div class="svc-row" tabindex="0">
+            <img class="pop-out" src="assets/images/chibi-set/chibi-rocket.webp" alt="" aria-hidden="true" loading="lazy">
+            <span class="svc-num">04</span>
+            <h3 class="svc-title">Security-Minded Builds</h3>
+            <p class="svc-desc">Applying cybersecurity fundamentals to keep client data and user information genuinely safe.</p>
+            <i class="fa-solid fa-arrow-right svc-arrow" aria-hidden="true"></i>
           </div>
         </div>
         <div class="section-cta" data-reveal>
@@ -232,23 +236,97 @@
     <section class="section testimonial-strip">
       <div class="container">
         <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
-        <p class="testimonial-big" data-reveal>
-          Abhishek's dedication to learning is inspiring. He's built some
-          really impressive projects for a first-year student — his Study
-          Hub app has been genuinely helpful for students in our batch.
-        </p>
-        <div class="testimonial-attribution" data-reveal data-delay="100">
-          <img src="https://i.postimg.cc/R0q7gnyr/IMG-20250128-022026.jpg" alt="Ajit Kumar" loading="lazy" />
-          <div>
-            <strong>Ajit Kumar</strong>
-            <span>Classmate, A.M.I.T Shivdham</span>
+        <div class="rotator" data-rotator data-reveal>
+          <div class="rot-slide on">
+            <p class="testimonial-big">
+              Abhishek's dedication to learning is inspiring. He's built some
+              really impressive projects for a first-year student — his Study
+              Hub app has been genuinely helpful for students in our batch.
+            </p>
+            <div class="testimonial-attribution">
+              <img src="https://i.postimg.cc/R0q7gnyr/IMG-20250128-022026.jpg" alt="Ajit Kumar" loading="lazy" />
+              <div>
+                <strong>Ajit Kumar</strong>
+                <span>Classmate, A.M.I.T Shivdham</span>
+              </div>
+            </div>
+          </div>
+          <div class="rot-slide">
+            <p class="testimonial-big">
+              Abhishek is a dedicated and passionate learner. His enthusiasm
+              for technology and willingness to explore new concepts is truly
+              commendable.
+            </p>
+            <div class="testimonial-attribution">
+              <div>
+                <strong>Prof. Chandan Trigunit</strong>
+                <span>Faculty, A.M.I.T Shivdham</span>
+              </div>
+            </div>
+          </div>
+          <div class="rot-slide">
+            <p class="testimonial-big">
+              Working with Abhishek on projects has been great. He's always
+              eager to learn and brings creative solutions to problems — a
+              reliable teammate.
+            </p>
+            <div class="testimonial-attribution">
+              <div>
+                <strong>Chandan Kumar</strong>
+                <span>Fellow Student &amp; Friend</span>
+              </div>
+            </div>
+          </div>
+          <div class="rot-dots">
+            <button class="rot-dot on" type="button" aria-label="Testimonial 1"></button>
+            <button class="rot-dot" type="button" aria-label="Testimonial 2"></button>
+            <button class="rot-dot" type="button" aria-label="Testimonial 3"></button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ CTA BANNER ============ -->
-    <section class="cta-banner">
+    
+    <!-- ============ FEEDBACK (community reviews) ============ -->
+    <section class="section feedback-section" id="feedback">
+      <div class="container">
+        <div class="section-header center" data-reveal>
+          <span class="eyebrow">Your Voice</span>
+          <h2>Leave a <span class="ink-mark">review.</span></h2>
+          <p>Worked with me, or found something useful here? Write a few lines — after a quick look it shows up right here.</p>
+        </div>
+        <div class="feedback-grid">
+          <form class="feedback-card pop-anchor" data-feedback-form data-reveal>
+            <span class="pop-char" aria-hidden="true"><img src="assets/images/chibi-set/chibi-coffee.webp" alt="" loading="lazy"></span>
+            <h3>Say something nice</h3>
+            <div class="fb-stars" data-fb-stars role="group" aria-label="Your rating">
+              <button type="button" data-v="1" aria-label="Rate 1 star">★</button>
+              <button type="button" data-v="2" aria-label="Rate 2 stars">★</button>
+              <button type="button" data-v="3" aria-label="Rate 3 stars">★</button>
+              <button type="button" data-v="4" aria-label="Rate 4 stars">★</button>
+              <button type="button" class="on" data-v="5" aria-label="Rate 5 stars">★</button>
+            </div>
+            <div class="field">
+              <label for="fb-name">Name</label>
+              <input type="text" id="fb-name" name="name" placeholder="Your name" required maxlength="120" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="fb-msg">Feedback</label>
+              <textarea id="fb-msg" name="message" placeholder="What was your experience?" required maxlength="2000"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block"><span>Send feedback</span><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p class="fb-status" data-fb-status role="status"></p>
+          </form>
+          <div class="feedback-card feedback-list" data-reveal data-delay="100">
+            <h3>What people say</h3>
+            <div data-fb-reviews><p class="fb-empty">Loading reviews…</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta-banner pop-anchor"><span class="pop-char" aria-hidden="true"><img src="assets/images/chibi-set/chibi-wave.webp" alt="" loading="lazy"></span>
+      <div class="ghost-band" aria-hidden="true"><span>Let's talk</span></div>
       <div class="container cta-banner-inner" data-reveal="scale">
         <span class="eyebrow" style="color:var(--accent-2)">Got an idea?</span>
         <h2>Let's build something<br />worth shipping.</h2>
@@ -266,8 +344,8 @@
       <div class="footer-top">
         <div class="footer-brand">
           <h3>Let's build something together.</h3>
-          <p>Open to freelance projects, internships, and interesting collaborations.</p>
-          <a href="mailto:abhishekyadav954698@gmail.com" class="footer-email">abhishekyadav954698@gmail.com</a>
+          <p data-pf-tagline>Open to freelance projects, internships, and interesting collaborations.</p>
+          <a href="mailto:abhishekyadav954698@gmail.com" class="footer-email" data-pf-email>abhishekyadav954698@gmail.com</a>
         </div>
         <div class="footer-col">
           <h4>Site</h4>
@@ -289,7 +367,7 @@
         </div>
         <div class="footer-col">
           <h4>Connect</h4>
-          <ul>
+          <ul data-pf-socials>
             <li><a href="https://github.com/erabhishek12" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.instagram.com/naturelensbyabhi" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://wa.me/919546983729" target="_blank" rel="noopener">WhatsApp</a></li>
@@ -297,8 +375,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year></span> Abhishek Kumar. All rights reserved.</span>
-        <div class="footer-socials">
+        <span>© <span data-year></span> <span data-pf-name>Abhishek Kumar</span>. All rights reserved.</span>
+        <div class="footer-socials" data-pf-social-icons>
           <a href="https://github.com/erabhishek12" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
           <a href="https://www.instagram.com/naturelensbyabhi" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
           <a href="https://wa.me/919546983729" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
@@ -319,7 +397,14 @@
   <script src="assets/js/counters.js"></script>
   <script src="assets/js/magnetic.js"></script>
   <script src="assets/js/share.js"></script>
-  <script src="assets/js/misc.js"></script>
+  <script src="assets/js/misc.js?v=3"></script>
+  <script src="assets/js/pf-site.js?v=1"></script>
+  <script src="assets/js/character.js?v=5"></script>
   <script src="assets/js/projects-render.js"></script>
+  <script src="assets/js/pf-projects.js?v=1"></script>
+  <script src="assets/js/interactions.js"></script>
+  <script src="assets/js/pf-content.js?v=1"></script>
+  <script src="assets/js/feedback.js?v=2"></script>
+  <script src="assets/js/pf-pop.js?v=2"></script>
 </body>
 </html>
