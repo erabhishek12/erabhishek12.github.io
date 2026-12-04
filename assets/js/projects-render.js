@@ -75,16 +75,23 @@
     if (!mount || !source) return;
     const basePath = mount.getAttribute("data-base-path") || "";
     const count = parseInt(mount.getAttribute("data-count") || "4", 10);
-    const items = source.filter((p) => p.featured).slice(0, count);
+    const items = [...source].sort((a, b) => (a.order || 0) - (b.order || 0)).filter((p) => p.featured).slice(0, count);
     const fallback = source.slice(0, count);
     const final = items.length ? items : fallback;
     mount.innerHTML = final.map((p) => cardTemplate(p, basePath)).join("");
     if (window.__reInitReveal) window.__reInitReveal();
   }
 
+  function updateCountLabel(n) {
+    document.querySelectorAll("[data-projects-count]").forEach((el) => {
+      el.textContent = "View All " + n + " Projects";
+    });
+  }
+
   function renderGrid(list) {
     const mount = document.querySelector("[data-projects-grid]");
     const source = list || window.PROJECTS;
+    if (source) updateCountLabel(source.length);
     if (!mount || !source) return;
     const basePath = mount.getAttribute("data-base-path") || "";
     const sorted = [...source].sort((a, b) => (a.order || 0) - (b.order || 0));

@@ -8,8 +8,68 @@
  */
 const PROJECTS = [
   {
-    id: "study-hub",
+    id: "beu-baba",
     order: 1,
+    title: "BEU BABA",
+    tagline: "Study, practise and plan your semester in one calm app",
+    description:
+      "A free, ad-free companion for Bihar Engineering University students — 22,000+ live questions, timed quizzes, live batch battles, a PYQ archive sorted by branch and semester, CGPA and attendance toolbox, exam planner and spaced-revision drills, in Hindi and English, offline-ready.",
+    image: "beubbaba.png",
+    category: ["webapp"],
+    badge: "Featured",
+    year: "2025",
+    role: "Solo Developer & Designer",
+    client: "BEU Student Community",
+    tags: ["Android", "Education", "Offline-first"],
+    stack: ["JavaScript", "PWA", "Quiz Engine", "Offline Storage"],
+    liveUrl: "https://beu-baba.netlify.app/",
+    caseStudy: "projects/beu-baba.html",
+    githubUrl: "https://github.com/erabhishek12",
+    featured: true,
+  },
+  {
+    id: "paperkit",
+    order: 2,
+    title: "PaperKit",
+    tagline: "99 PDF, image and everyday tools that never leave your phone",
+    description:
+      "An Android toolkit with 48 PDF tools, 21 image tools and 30 daily helpers — merge, compress, convert, crop, sign and OCR — all processed on-device with zero uploads. Twelve accent colours, four layouts, dark and light themes, built for students and small businesses.",
+    image: "paperkit.png",
+    category: ["tools"],
+    badge: "Featured",
+    year: "2025",
+    role: "Solo Developer & Designer",
+    client: "Personal",
+    tags: ["Android", "PDF Tools", "Privacy"],
+    stack: ["Android", "On-device Engines", "OCR", "Offline-first"],
+    liveUrl: "https://paperkittoll.netlify.app",
+    caseStudy: "projects/paperkit.html",
+    githubUrl: "https://github.com/erabhishek12",
+    featured: true,
+  },
+  {
+    id: "between-us",
+    order: 3,
+    title: "Between Us",
+    tagline: "Seventeen games made for two — in Hindi and English",
+    description:
+      "A couples' game app with seventeen distinct games — card decks, dares, quizzes, drawing and dice — with 668,000+ bilingual prompts written twice by hand, long-distance room codes, realtime chat with a one-tap 'I miss you' buzz and an anniversary counter. No ads, no tracking.",
+    image: "betweenus.png",
+    category: ["fun"],
+    badge: "New",
+    year: "2025",
+    role: "Solo Developer & Designer",
+    client: "Personal",
+    tags: ["Android", "Games", "Couples"],
+    stack: ["Android", "Realtime Sync", "Room Codes", "Hindi + English"],
+    liveUrl: "https://beetween-us.netlify.app/",
+    caseStudy: "projects/between-us.html",
+    githubUrl: "https://github.com/erabhishek12",
+    featured: false,
+  },
+  {
+    id: "study-hub",
+    order: 4,
     title: "Study Hub",
     tagline: "Offline-first study companion for engineering students",
     description:
@@ -28,7 +88,7 @@ const PROJECTS = [
   },
   {
     id: "javasourcecode",
-    order: 2,
+    order: 5,
     title: "JavaSourceCode",
     tagline: "My first-ever paid client build — a friction-free study portal",
     description:
@@ -47,7 +107,7 @@ const PROJECTS = [
   },
   {
     id: "ub-institute",
-    order: 3,
+    order: 6,
     title: "UB Institute",
     tagline: "A professional web presence for a growing coaching institute",
     description:
@@ -66,7 +126,7 @@ const PROJECTS = [
   },
   {
     id: "nazrana-enterprises",
-    order: 4,
+    order: 7,
     title: "Nazrana Enterprises",
     tagline: "A polished storefront website for a local business",
     description:
@@ -85,7 +145,7 @@ const PROJECTS = [
   },
   {
     id: "amit-shivdham",
-    order: 5,
+    order: 8,
     title: "A.M.I.T Shivdham",
     tagline: "A modern redesign of my own college's website",
     description:
@@ -104,7 +164,7 @@ const PROJECTS = [
   },
   {
     id: "mehandi-kala",
-    order: 6,
+    order: 9,
     title: "Mehandi Kala",
     tagline: "An elegant portfolio site for a mehandi artist",
     description:
@@ -123,7 +183,7 @@ const PROJECTS = [
   },
   {
     id: "virtual-gf",
-    order: 7,
+    order: 10,
     title: "Virtual GF",
     tagline: "An experimental conversational AI companion",
     description:
@@ -142,7 +202,7 @@ const PROJECTS = [
   },
   {
     id: "abhik-compiler",
-    order: 8,
+    order: 11,
     title: "ABHI&K Compiler",
     tagline: "A browser-based multi-language code compiler",
     description:
@@ -161,7 +221,7 @@ const PROJECTS = [
   },
   {
     id: "calculator-vault",
-    order: 9,
+    order: 12,
     title: "Calculator with Vault",
     tagline: "A working calculator hiding a private media vault",
     description:
@@ -180,7 +240,7 @@ const PROJECTS = [
   },
   {
     id: "study-helper-ai",
-    order: 10,
+    order: 13,
     title: "A&K Study Helper AI",
     tagline: "An AI study assistant for everyday academic tasks",
     description:
@@ -199,7 +259,7 @@ const PROJECTS = [
   },
   {
     id: "multi-tool-box",
-    order: 11,
+    order: 14,
     title: "Multi Tool Box",
     tagline: "35+ everyday utilities in a single, fast web app",
     description:
@@ -218,7 +278,7 @@ const PROJECTS = [
   },
   {
     id: "see-your-future",
-    order: 12,
+    order: 15,
     title: "See Your Future",
     tagline: "A playful AI-powered fortune-telling web experience",
     description:
@@ -237,7 +297,7 @@ const PROJECTS = [
   },
   {
     id: "naam-jaap-counter",
-    order: 13,
+    order: 16,
     title: "Naam Jaap Counter",
     tagline: "A minimal, focused spiritual counting app",
     description:
@@ -256,7 +316,7 @@ const PROJECTS = [
   },
   {
     id: "dudh-wala",
-    order: 14,
+    order: 17,
     title: "Dudh Wala",
     tagline: "A digital ledger for village milk vendors",
     description:
@@ -275,7 +335,7 @@ const PROJECTS = [
   },
   {
     id: "dukan-wala",
-    order: 15,
+    order: 18,
     title: "Dukan Wala",
     tagline: "A smart digital assistant for neighbourhood shopkeepers",
     description:
@@ -294,7 +354,7 @@ const PROJECTS = [
   },
   {
     id: "khushi-jewellers",
-    order: 16,
+    order: 19,
     title: "Khushi Jewellers",
     tagline: "A full-stack luxury e-commerce experience for a jewellery house",
     description:

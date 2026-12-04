@@ -27,11 +27,14 @@
     .then(function (rows) {
       if (!Array.isArray(rows) || rows.length === 0) return; // keep static
       if (!window.PFRenderProjects) return;
-      window.PFRenderProjects(
-        rows.map(function (r) {
+      var staticById = {};
+      (window.PROJECTS || []).forEach(function (s) { staticById[s.id] = s; });
+      var mapped = rows.map(function (r) {
           return {
             id: r.slug,
-            order: r.sort_order,
+            // Ordering is repo-controlled: a slug that exists in the static
+            // data file takes its order from there; DB-only rows sort last.
+            order: staticById[r.slug] ? staticById[r.slug].order : 1000 + (r.sort_order || 0),
             title: r.title,
             tagline: r.tagline,
             description: r.description,
@@ -49,8 +52,17 @@
             themeColor: r.theme_color,
             featured: r.featured
           };
-        })
-      );
+        });
+      // Merge: DB rows stay authoritative for their slugs; projects that
+      // exist only in the static data file (new releases not yet added to
+      // the CMS table) are appended so nothing goes missing either way.
+      var dbIds = {};
+      mapped.forEach(function (r) { dbIds[r.id] = true; });
+      var staticOnly = (window.PROJECTS || []).filter(function (s) { return !dbIds[s.id]; });
+      var merged = mapped.concat(staticOnly).sort(function (a, b) {
+        return (a.order || 0) - (b.order || 0);
+      });
+      window.PFRenderProjects(merged);
     })
     .catch(function () {
       /* offline or schema not applied — static rendering stays */

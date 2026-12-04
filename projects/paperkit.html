@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ak-theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperKit — Case Study | Abhishek Kumar</title>
+  <meta name="description" content="99 PDF, image and everyday tools that never leave your phone — on-device processing, zero uploads" />
+  <link rel="canonical" href="https://erabhi.in/projects/paperkit.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="PaperKit — Case Study | Abhishek Kumar" />
+  <meta property="og:description" content="99 PDF, image and everyday tools that never leave your phone — on-device processing, zero uploads" />
+  <meta property="og:image" content="https://erabhi.in/assets/images/projects/paperkit.png" />
+  <meta property="og:url" content="https://erabhi.in/projects/paperkit.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PaperKit — Case Study" />
+  <meta name="twitter:description" content="99 PDF, image and everyday tools that never leave your phone — on-device processing, zero uploads" />
+  <meta name="twitter:image" content="https://erabhi.in/assets/images/projects/paperkit.png" />
+
+  <link rel="icon" type="image/png" href="../assets/icons/favicon.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=6" />
+  <style>
+    /* Critical inline safety-net: keeps header/nav from ever rendering
+       broken if external stylesheets fail to load for any reason. */
+    .nav-links{display:flex;align-items:center;gap:2rem}
+    .mobile-nav{position:fixed;inset:0;transform:translateY(-100%);z-index:750}
+    .mobile-nav.is-open{transform:translateY(0)}
+    @media (max-width:900px){.nav-links{display:none}.nav-toggle{display:inline-flex}}
+  </style>
+
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=2" />
+  <link rel="stylesheet" href="../assets/css/animations.css" />
+  <link rel="stylesheet" href="../assets/css/inner-pages.css" />
+  <link rel="stylesheet" href="../assets/css/case-study.css" />
+  <link rel="stylesheet" href="../assets/css/character.css?v=8" />
+  <link rel="stylesheet" href="../assets/css/premium.css?v=12" />
+  <link rel="stylesheet" href="../assets/css/feedback.css?v=2" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="preloader" data-preloader>
+    <div class="preloader-glow" aria-hidden="true"></div>
+    <div class="preloader-mark">
+      <span class="preloader-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="akgradP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7fb3a"/><stop offset="1" stop-color="#8fe14a"/></linearGradient></defs><rect class="pl-tile" x="2.5" y="2.5" width="43" height="43" rx="13" fill="#0d0f10"/><path class="pl-stroke" d="M13.5 33.5 L20.5 15.5 L27.5 33.5 M16.8 27.5 H24.2 M31.5 15.5 V33.5 M31.5 24.5 L38.5 15.5 M31.5 24.5 L39 33.5" fill="none" stroke="url(#akgradP)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="signature-text">Abhishek<span class="signature-dot">.</span></span>
+      <span class="preloader-words" aria-hidden="true"><i>design</i><i>build</i><i>ship</i></span>
+      <div class="preloader-bar"><div class="preloader-bar-fill" data-preloader-fill></div></div>
+      <span class="preloader-pct" data-preloader-pct>0%</span>
+    </div>
+  </div>
+  <div class="scroll-progress" data-scroll-progress></div>
+
+  <header class="site-header" data-header>
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo" aria-label="Abhishek Kumar — home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="akgradL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7fb3a"/><stop offset="1" stop-color="#8fe14a"/></linearGradient></defs><rect x="2.5" y="2.5" width="43" height="43" rx="13" fill="#0d0f10" stroke="url(#akgradL)" stroke-width="2.5"/><path class="logo-stroke" d="M13.5 33.5 L20.5 15.5 L27.5 33.5 M16.8 27.5 H24.2 M31.5 15.5 V33.5 M31.5 24.5 L38.5 15.5 M31.5 24.5 L39 33.5" fill="none" stroke="url(#akgradL)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../services.html">Services</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+          <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+        </button>
+        <a href="../contact.html" class="btn btn-primary" data-magnetic><span>Book A Call</span><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+        <button class="nav-toggle" data-nav-toggle aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" data-mobile-nav>
+    <button class="mobile-nav-close" data-mobile-nav-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../services.html">Services</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <div class="breadcrumbs" data-reveal>
+          <a href="../projects.html">Projects</a> <span>/</span> <span>PaperKit</span>
+        </div>
+        <div class="cs-hero-top">
+          <div class="cs-title-block" data-reveal>
+            <span class="eyebrow">Featured</span>
+            <h1>PaperKit</h1>
+            <p class="lead">99 PDF, image and everyday tools that never leave your phone</p>
+            <div class="cs-tags"><span class="chip chip-accent">Android</span><span class="chip chip-accent">PDF Tools</span><span class="chip chip-accent">Privacy</span></div>
+            <div class="cs-actions">
+              <a href="https://paperkittoll.netlify.app" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic><span>View Live Site</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://github.com/erabhishek12" target="_blank" rel="noopener" class="btn btn-secondary" data-magnetic><i class="fa-brands fa-github" aria-hidden="true"></i><span>Source</span></a>
+              <button type="button" class="btn-icon-circle" data-share="native" data-share-title="PaperKit — Case Study by Abhishek Kumar" data-share-text="99 PDF, image and everyday tools that never leave your phone" aria-label="Share this case study"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>
+            </div>
+            <div class="share-row" style="margin-top:var(--space-md)">
+              <button class="share-btn-icon whatsapp" data-share="whatsapp" data-share-title="PaperKit — Abhishek Kumar" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
+              <button class="share-btn-icon twitter" data-share="twitter" data-share-title="PaperKit — Abhishek Kumar" aria-label="Share on Twitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></button>
+              <button class="share-btn-icon linkedin" data-share="linkedin" data-share-title="PaperKit — Abhishek Kumar" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></button>
+              <button class="share-btn-icon copy" data-share="copy" aria-label="Copy link"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="cs-meta-list" data-reveal="right">
+            <div class="cs-meta-item"><span>Client</span><span>Personal</span></div>
+            <div class="cs-meta-item"><span>Role</span><span>Solo Developer & Designer</span></div>
+            <div class="cs-meta-item"><span>Year</span><span>2025</span></div>
+          </div>
+        </div>
+        <div class="cs-hero-image" data-reveal="scale" data-delay="150">
+          <img src="../assets/images/projects/paperkit.png" alt="PaperKit project preview" loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container cs-body">
+        <div class="cs-content" data-reveal>
+          <h2>Overview</h2>
+          <p>Students and small businesses constantly hop between websites to merge a PDF, compress an image, sign a document or calculate a bill — often uploading private files to sketchy online converters in the process. <strong>PaperKit</strong> puts 99 tools on the phone with one rule: your files never leave the device. Forty-eight PDF tools, twenty-one image tools and thirty everyday helpers, all processed locally.</p>
+
+          <h2>The Challenge</h2>
+          <p>Online converters are ad-riddled, rate-limited, and quietly store your documents. Offline-first alternatives are usually either paid or fragmented across a dozen single-purpose apps. The technical challenge was fitting a genuine PDF engine, OCR and image processing into a 34 MB APK that still runs smoothly on Android 6 devices.</p>
+
+          <h2>Approach</h2>
+          <ul><li>Curated the 99 tools from real requests — merge, split, compress, convert, sign, OCR, protect, redact, watermark, crop, resize, background removal, plus EMI, BMI and bill calculators.</li><li>Chose on-device engines for every operation so the app works in airplane mode with zero uploads.</li><li>Designed a dark, charcoal-and-lime interface with twelve accent colours and four layout densities, so the toolkit feels personal instead of clinical.</li><li>Kept the APK at 34 MB by shipping engines selectively and lazily loading tools on demand.</li></ul>
+
+          <h2>The Solution</h2>
+          <p>PaperKit v1.15 installs in under a minute and works entirely offline. A tool grid with instant search gets any of the 99 utilities open in two taps, every result is saved locally, and the privacy promise is structural — there is no server that could ever see your files.</p>
+
+          <div class="cs-outcome-block">
+            <h2>Outcome</h2>
+            <p>PaperKit became my most complete Android release: ninety-nine working tools, a full design system, and a live site that doubles as the tool catalogue. It is the project that taught me feature curation — saying no to tool #100 matters as much as building tool #99.</p>
+          </div>
+        </div>
+
+        <aside class="cs-sidebar" data-reveal="right">
+          <div class="cs-sidebar-card">
+            <h4>Tech Stack</h4>
+            <div class="cs-stack-list"><span class="chip">Android</span><span class="chip">On-device Engines</span><span class="chip">OCR</span><span class="chip">Offline-first</span><span class="chip">Material Design</span><span class="chip">Netlify</span></div>
+          </div>
+          <div class="cs-sidebar-card">
+            <h4>My Role</h4>
+            <p style="font-size:var(--fs-small); color:var(--text-secondary)">I owned this project end-to-end — research, content design, UI design, and full implementation, including the engines and sync layer behind it.</p>
+          </div>
+          <div class="cs-sidebar-card">
+            <h4>Links</h4>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <a class="view-link" href="https://paperkittoll.netlify.app" target="_blank" rel="noopener">Live Site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="view-link" href="https://github.com/erabhishek12" target="_blank" rel="noopener">GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container">
+        <div class="cs-nav">
+        <a href="beu-baba.html">
+          <span class="nav-label">Previous</span>
+          <span class="nav-title">BEU BABA</span>
+        </a>
+        <a href="between-us.html">
+          <span class="nav-label">Next</span>
+          <span class="nav-title">Between Us</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section related-section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Keep Exploring</span>
+          <h2>More <span class="ink-mark">Projects</span></h2>
+        </div>
+        <div class="grid related-projects" data-related-projects data-current-id="paperkit" data-base-path="../"></div>
+      </div>
+    </section>
+
+    
+    <!-- ============ FEEDBACK (community reviews) ============ -->
+    <section class="section feedback-section" id="feedback">
+      <div class="container">
+        <div class="section-header center" data-reveal>
+          <span class="eyebrow">Your Voice</span>
+          <h2>Leave a <span class="ink-mark">review.</span></h2>
+          <p>Worked with me, or found something useful here? Write a few lines — after a quick look it shows up right here.</p>
+        </div>
+        <div class="feedback-grid">
+          <form class="feedback-card pop-anchor" data-feedback-form data-reveal>
+            <span class="pop-char" aria-hidden="true"><img src="../assets/images/chibi-set/chibi-code.webp" alt="" loading="lazy"></span>
+            <h3>Say something nice</h3>
+            <div class="fb-stars" data-fb-stars role="group" aria-label="Your rating">
+              <button type="button" data-v="1" aria-label="Rate 1 star">★</button>
+              <button type="button" data-v="2" aria-label="Rate 2 stars">★</button>
+              <button type="button" data-v="3" aria-label="Rate 3 stars">★</button>
+              <button type="button" data-v="4" aria-label="Rate 4 stars">★</button>
+              <button type="button" class="on" data-v="5" aria-label="Rate 5 stars">★</button>
+            </div>
+            <div class="field">
+              <label for="fb-name">Name</label>
+              <input type="text" id="fb-name" name="name" placeholder="Your name" required maxlength="120" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="fb-msg">Feedback</label>
+              <textarea id="fb-msg" name="message" placeholder="What was your experience?" required maxlength="2000"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block"><span>Send feedback</span><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p class="fb-status" data-fb-status role="status"></p>
+          </form>
+          <div class="feedback-card feedback-list" data-reveal data-delay="100">
+            <h3>What people say</h3>
+            <div data-fb-reviews><p class="fb-empty">Loading reviews…</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta-banner pop-anchor"><span class="pop-char pop-char--tall" aria-hidden="true"><img src="../assets/images/chibi-set/chibi-celebrate.webp" alt="" loading="lazy"></span>
+      <div class="container cta-banner-inner" data-reveal="scale">
+        <span class="eyebrow" style="color:var(--accent-2)">Like this project?</span>
+        <h2>Let's build yours<br />next.</h2>
+        <a href="../contact.html" class="btn btn-primary" data-magnetic><span>Start a project</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Let's build something together.</h3>
+          <p data-pf-tagline>Open to freelance projects, internships, and interesting collaborations.</p>
+          <a href="mailto:abhishekyadav954698@gmail.com" class="footer-email" data-pf-email>abhishekyadav954698@gmail.com</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site</h4>
+          <ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../services.html">Services</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>More</h4>
+          <ul><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../support.html">Support / Buy Me a Coffee</a></li><li><a href="https://drive.google.com/file/d/1pputGGvQ60Wy90YSBqdvdCiQUCj5w7Pl/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul data-pf-socials><li><a href="https://github.com/erabhishek12" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.instagram.com/naturelensbyabhi" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/919546983729" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> <span data-pf-name>Abhishek Kumar</span>. All rights reserved.</span>
+        <div class="footer-socials" data-pf-social-icons>
+          <a href="https://github.com/erabhishek12" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/naturelensbyabhi" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://wa.me/919546983729" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+          <a href="mailto:abhishekyadav954698@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" data-back-to-top aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="toast-container"></div>
+
+  <script src="../assets/js/data/projects-data.js?v=2"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/cursor.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/reveal.js"></script>
+  <script src="../assets/js/magnetic.js"></script>
+  <script src="../assets/js/share.js"></script>
+  <script src="../assets/js/misc.js?v=4"></script>
+  <script src="../assets/js/pf-site.js?v=1"></script>
+  <script src="../assets/js/projects-render.js?v=2"></script>
+  <script src="../assets/js/pf-projects.js?v=2"></script>
+  <script src="../assets/js/interactions.js"></script>
+  <script src="../assets/js/feedback.js?v=2"></script>
+  <script src="../assets/js/pf-pop.js?v=2"></script>
+</body>
+</html>

@@ -886,3 +886,163 @@
 @media (max-width: 700px) {
   .container { padding-inline: var(--gutter); }
 }
+
+/* ==========================================================================
+   LOGO MARK v2 + PRELOADER v2  (AK monogram system)
+   ========================================================================== */
+.logo-mark {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+.logo-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform var(--dur-base) var(--ease-out-soft), filter var(--dur-base) var(--ease-out-soft);
+}
+.logo-mark .logo-stroke {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: strokeDraw 1.1s var(--ease-out-expo) 0.15s forwards;
+}
+.logo:hover .logo-mark svg,
+.logo:focus-visible .logo-mark svg {
+  transform: scale(1.1) rotate(-5deg);
+  filter: drop-shadow(0 0 10px rgba(215, 251, 58, 0.45));
+}
+@keyframes strokeDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.preloader-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(560px, 90vw);
+  height: min(560px, 90vw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(215, 251, 58, 0.14) 0%, rgba(215, 251, 58, 0.05) 38%, transparent 68%);
+  border-radius: 50%;
+  animation: glowPulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.92); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+.preloader-mark { gap: var(--space-lg, 1.5rem); }
+
+.preloader-emblem {
+  display: block;
+  width: 92px;
+  height: 92px;
+  animation: emblemPop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  filter: drop-shadow(0 12px 32px rgba(215, 251, 58, 0.18));
+}
+.preloader-emblem svg { width: 100%; height: 100%; display: block; }
+.preloader-emblem .pl-tile {
+  stroke: rgba(215, 251, 58, 0.9);
+  stroke-width: 2.5;
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  animation: strokeDraw 1s var(--ease-out-expo) 0.1s forwards;
+}
+.preloader-emblem .pl-stroke {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: strokeDraw 1.2s var(--ease-out-expo) 0.45s forwards;
+}
+@keyframes emblemPop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-14deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.preloader-mark .signature-text {
+  font-size: clamp(2.6rem, 9vw, 4rem);
+  animation-delay: 0.55s;
+}
+.preloader-mark .signature-text::after { animation-delay: 1.7s; }
+
+.preloader-words {
+  position: relative;
+  height: 1.4em;
+  min-width: 120px;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 0.8rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-indent: 0.42em;
+}
+.preloader-words i {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  opacity: 0;
+  animation: wordCycle 2.4s ease-in-out infinite;
+}
+.preloader-words i:nth-child(1) { animation-delay: 0.9s; color: var(--accent); }
+.preloader-words i:nth-child(2) { animation-delay: 1.7s; color: var(--accent); }
+.preloader-words i:nth-child(3) { animation-delay: 2.5s; color: var(--accent); }
+@keyframes wordCycle {
+  0% { opacity: 0; transform: translateY(9px); filter: blur(3px); }
+  10%, 26% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  38%, 100% { opacity: 0; transform: translateY(-9px); filter: blur(3px); }
+}
+
+.preloader-bar {
+  width: min(260px, 70vw);
+  height: 3px;
+  background: var(--border);
+  overflow: hidden;
+  border-radius: 99px;
+  position: relative;
+}
+.preloader-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2, var(--accent)));
+  box-shadow: 0 0 14px rgba(215, 251, 58, 0.55);
+  position: relative;
+  transition: width 0.25s var(--ease-out-soft);
+}
+.preloader-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: barShimmer 1.15s ease-in-out infinite;
+}
+@keyframes barShimmer {
+  to { transform: translateX(100%); }
+}
+.preloader-pct {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  text-align: center;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark .logo-stroke { animation: none; stroke-dashoffset: 0; }
+  .preloader-glow { animation: none; opacity: 0.8; }
+  .preloader-emblem { animation: none; }
+  .preloader-emblem .pl-tile,
+  .preloader-emblem .pl-stroke { animation: none; stroke-dashoffset: 0; }
+  .preloader-words i { animation: none; }
+  .preloader-words i:nth-child(1) { opacity: 1; }
+  .preloader-words i:nth-child(2),
+  .preloader-words i:nth-child(3) { opacity: 0; }
+  .preloader-bar-fill::after { animation: none; }
+}

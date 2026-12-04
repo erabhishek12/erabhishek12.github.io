@@ -14,6 +14,8 @@
       progress += Math.random() * 18;
       if (progress >= 100) progress = 100;
       if (fill) fill.style.width = progress + "%";
+      const pctEl = pre.querySelector("[data-preloader-pct]");
+      if (pctEl) pctEl.textContent = Math.round(progress) + "%";
       if (progress >= 100) clearInterval(interval);
     }, 120);
 
