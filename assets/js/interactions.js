@@ -244,7 +244,7 @@
     document.body.classList.add("page-enter");
     document.addEventListener("click", function (e) {
       var a = e.target.closest("a[href]");
-      if (!a || a.target === "_blank") return;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       var href = a.getAttribute("href");
       if (
         !href ||

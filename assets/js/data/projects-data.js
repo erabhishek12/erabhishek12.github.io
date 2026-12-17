@@ -14,7 +14,7 @@ const PROJECTS = [
     tagline: "Study, practise and plan your semester in one calm app",
     description:
       "A free, ad-free companion for Bihar Engineering University students — 22,000+ live questions, timed quizzes, live batch battles, a PYQ archive sorted by branch and semester, CGPA and attendance toolbox, exam planner and spaced-revision drills, in Hindi and English, offline-ready.",
-    image: "beubbaba.png",
+    image: "beubbaba.png?v=2",
     category: ["webapp"],
     badge: "Featured",
     year: "2025",
@@ -34,7 +34,7 @@ const PROJECTS = [
     tagline: "99 PDF, image and everyday tools that never leave your phone",
     description:
       "An Android toolkit with 48 PDF tools, 21 image tools and 30 daily helpers — merge, compress, convert, crop, sign and OCR — all processed on-device with zero uploads. Twelve accent colours, four layouts, dark and light themes, built for students and small businesses.",
-    image: "paperkit.png",
+    image: "paperkit.png?v=2",
     category: ["tools"],
     badge: "Featured",
     year: "2025",
@@ -54,7 +54,7 @@ const PROJECTS = [
     tagline: "Seventeen games made for two — in Hindi and English",
     description:
       "A couples' game app with seventeen distinct games — card decks, dares, quizzes, drawing and dice — with 668,000+ bilingual prompts written twice by hand, long-distance room codes, realtime chat with a one-tap 'I miss you' buzz and an anniversary counter. No ads, no tracking.",
-    image: "betweenus.png",
+    image: "betweenus.png?v=2",
     category: ["fun"],
     badge: "New",
     year: "2025",
